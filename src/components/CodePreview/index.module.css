@@ -1,0 +1,263 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  padding: 20px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background:
+    linear-gradient(45deg, rgba(0,0,0,.04) 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(-45deg, rgba(0,0,0,.04) 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(45deg, transparent 75%, rgba(0,0,0,.04) 75%) 8px 8px / 16px 16px,
+    linear-gradient(-45deg, transparent 75%, rgba(0,0,0,.04) 75%) 8px 8px / 16px 16px,
+    #fafbfc;
+}
+
+/* 缩放容器：在外层占用缩放后的尺寸，内层按原始尺寸渲染 */
+.scaleWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.scaleInner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}
+
+/* 手机机身 */
+.phone {
+  position: relative;
+  padding: 18px;
+  background: linear-gradient(155deg, #2a2a2e 0%, #18181b 60%, #2a2a2e 100%);
+  border-radius: 64px;
+  box-shadow:
+    0 30px 60px rgba(15, 17, 22, 0.25),
+    0 6px 16px rgba(15, 17, 22, 0.12),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.06),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+/* 屏幕 */
+.phoneScreen {
+  position: relative;
+  border-radius: 48px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.scrollPort {
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollPort::-webkit-scrollbar { width: 6px; }
+.scrollPort::-webkit-scrollbar-thumb { background: rgba(0,0,0,.2); border-radius: 999px; }
+.scrollPort::-webkit-scrollbar-track { background: transparent; }
+
+.frame {
+  border: 0;
+  display: block;
+  background: #fff;
+  min-height: 120px;
+}
+
+.controls {
+  position: sticky;
+  top: 0;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(15, 17, 22, 0.12);
+  z-index: 10;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.stepBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: #f0f1f4;
+  color: #1f232b;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 120ms ease;
+}
+
+.stepBtn:hover:not(:disabled) {
+  background: #e0e2e8;
+}
+
+.stepBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.controlsLabel {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 0 14px;
+  font-family: ui-monospace, Menlo, monospace;
+  color: #1f232b;
+  white-space: nowrap;
+}
+
+.pageNum {
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 14px;
+  text-align: center;
+}
+
+.pageUnit {
+  font-size: 12px;
+  color: #5a6068;
+}
+
+.controlsDivider {
+  display: inline-block;
+  width: 1px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 0 4px;
+}
+
+.zoomGroup {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: #f0f1f4;
+  border-radius: 999px;
+}
+
+.zoomBtn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-weight: 600;
+  color: #5a6068;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.zoomBtn:hover {
+  color: #1f232b;
+}
+
+.zoomBtnActive {
+  background: #2f6bff;
+  color: #fff;
+}
+
+.zoomBtnActive:hover {
+  color: #fff;
+}
+
+/* 灵动岛 */
+.dynamicIsland {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 36px;
+  background: #000;
+  border-radius: 999px;
+  z-index: 5;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Home Indicator 小横条 */
+.homeIndicator {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 侧边按键 —— 装饰 */
+.phoneButtonsLeft,
+.phoneButtonsRight {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 1;
+}
+
+.phoneButtonsLeft {
+  top: 110px;
+  left: -3px;
+}
+
+.phoneButtonsRight {
+  top: 150px;
+  right: -3px;
+}
+
+.btnMute,
+.btnVolume,
+.btnPower {
+  display: block;
+  width: 5px;
+  background: linear-gradient(90deg, #0a0a0c 0%, #2a2a2e 60%, #0a0a0c 100%);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.btnMute { height: 26px; }
+.btnVolume { height: 56px; }
+.btnPower { height: 96px; }
+
+.dimBadge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-family: ui-monospace, Menlo, monospace;
+  color: #5a6068;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 10;
+}
